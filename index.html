@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f6feb" />
+  <title>معلم السواقة نعيم الغول</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="static/style.css?v=43remoteimg" />
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+
+  <div id="profileModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="بيانات المستخدم">
+    <div class="modal-card profile-card">
+      <div class="modal-head">
+        <h2>بيانات المستخدم</h2>
+        <button id="closeProfileBtn" class="ghost" type="button">×</button>
+      </div>
+      <div class="profile-summary">
+        <div id="profileAvatarBig" class="profile-avatar-big">👤</div>
+        <div>
+          <strong id="profileNameText"></strong>
+          <small id="profileUserText"></small>
+        </div>
+      </div>
+      <form id="profileForm" class="profile-form">
+        <label>الاسم الكامل<input id="profileFullName"></label>
+        <label>نوع الرخصة<select id="profileLicense"></select></label>
+        <label>الجنس<select id="profileGender"><option value="male">ذكر</option><option value="female">أنثى</option></select></label>
+        <label>كلمة مرور جديدة - اختياري<input id="profilePassword" type="password" minlength="4" placeholder="اتركه فارغاً بدون تغيير"></label>
+        <div class="modal-actions">
+          <button id="profileLogoutBtn" class="danger" type="button">تغيير المستخدم / خروج</button>
+          <button class="primary" type="submit">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <section id="authScreen" class="auth-screen welcome-screen" aria-label="דף פתיחה">
+    <div class="welcome-phone">
+      <img class="welcome-poster" src="static/welcome-poster.png?v=43remoteimg" alt="معلم السواقة نعيم الغول" />
+
+      <div class="welcome-actions" aria-label="اختيارات الدخول">
+        <button id="showRegisterBtn" class="welcome-btn welcome-register" type="button" aria-label="تسجيل">
+          <span class="welcome-btn-icon" aria-hidden="true">👤+</span>
+          <span>تسجيل</span>
+        </button>
+        <button id="guestLoginBtn" class="welcome-btn welcome-guest" type="button" aria-label="دخول">
+          <span>دخول</span>
+          <span class="welcome-btn-icon" aria-hidden="true">↪</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="authRegisterPanel" class="register-overlay hidden" role="dialog" aria-modal="true" aria-label="دخول الطالب أو تسجيل جديد">
+      <div class="register-card">
+        <div class="modal-head">
+          <h2>دخول الطالب / تسجيل جديد</h2>
+          <button id="closeRegisterBtn" class="ghost" type="button" aria-label="إغلاق">×</button>
+        </div>
+
+        <div class="auth-choice-tabs" aria-label="اختيار الدخول أو التسجيل">
+          <button id="loginTabBtn" class="auth-tab active" type="button">تسجيل دخول</button>
+          <button id="newStudentTabBtn" class="auth-tab" type="button">طالب جديد</button>
+        </div>
+
+        <form id="loginForm" class="auth-form register-form-panel">
+          <label>اسم المستخدم<input id="loginUsername" autocomplete="username" required></label>
+          <label>كلمة المرور<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+          <button class="primary" type="submit">دخول</button>
+        </form>
+
+        <form id="registerForm" class="auth-form register-form-panel hidden">
+          <label>الاسم الكامل<input id="regFullName" required></label>
+          <label>اسم المستخدم<input id="regUsername" autocomplete="username" required></label>
+          <label>كلمة المرور<input id="regPassword" type="password" autocomplete="new-password" minlength="4" required></label>
+          <label>نوع الرخصة<select id="regLicense"></select></label>
+          <label>الجنس<select id="regGender"><option value="male">ذكر</option><option value="female">أنثى</option></select></label>
+          <button class="primary" type="submit">تسجيل طالب جديد</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="appScreen" class="app hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-row">
+          <div class="user-chip">
+            <button class="user-avatar" id="userAvatar" type="button" title="بيانات المستخدم">👤</button>
+            <div class="user-info">
+              <strong>معلم السواقة نعيم الغول</strong>
+              <small id="userLine"></small>
+            </div>
+          </div>
+          <button id="helpBtn" class="help-btn" type="button" title="مساعدة" aria-label="مساعدة">?</button>
+        </div>
+      </div>
+      <div class="top-progress" title="التقدم العام والنجاح التراكمي">
+        <span id="topProgressText">التقدم العام: 0%</span>
+        <div class="progress-track"><div id="topProgressFill" class="progress-fill"></div></div>
+        <span id="topCumulativeText" class="top-cumulative">النجاح التراكمي: 0% (0 أخطاء)</span>
+      </div>
+      <nav class="panel-nav" aria-label="تنقل الأعمدة">
+        <button data-panel="2">الإنجازات</button>
+        <button data-panel="1" class="active">السؤال</button>
+        <button data-panel="0">المواضيع</button>
+      </nav>
+      <div id="materialTopTitle" class="material-top-title hidden" aria-live="polite"></div>
+    </header>
+
+    <main id="workspace" class="workspace" dir="ltr">
+      <aside class="panel topics-panel" dir="rtl" data-title="المواضيع">
+        <div class="panel-head">
+          <h2>المواضيع</h2>
+          <span class="badge" id="selectedCount">0 مختار</span>
+        </div>
+        <div class="toolbar stacked">
+          <label class="search-label search-inline"><span>بحث</span><input id="treeSearch" placeholder="بحث في الشجرة..."></label>
+          <div class="mode-row" aria-label="اختيار نوع الأسئلة">
+            <button id="modeAllBtn" class="active" type="button">الكل</button>
+            <button id="modeErrorsBtn" type="button">أخطاء</button>
+            <button id="modeFavoritesBtn" type="button">محفوظات</button>
+          </div>
+          <button id="startBtn" class="primary start-full" type="button">إمْــــتَـــــــــحِـــــنْـــــــــــي</button>
+        </div>
+        <div class="mobile-note">على الهاتف: أنت الآن في عمود الشجرة. اسحب لليسار للانتقال إلى السؤال.</div>
+        <div id="treeBox" class="tree-box"></div>
+      </aside>
+
+      <section class="panel question-panel" dir="rtl" data-title="السؤال">
+        <div class="panel-head question-title-row">
+          <h2 id="questionPanelTitle">السؤال</h2>
+          <span id="examTimer" class="exam-timer" title="المؤقت">45:00</span>
+          <span id="questionStatus" class="badge panel-status-hidden">جاهز</span>
+        </div>
+
+        <div id="welcomeBox" class="welcome-box">
+          <h3>ابدأ من اختيار موضوع أو من كل الأسئلة</h3>
+          <p>اختر من العمود الأيمن، ثم اضغط “ابدأ”. على الهاتف اسحب يمين/يسار للتنقل بين الأعمدة.</p>
+        </div>
+
+        <div id="helpGuideBox" class="help-guide-box hidden" aria-live="polite"></div>
+
+        <article id="questionCard" class="question-card hidden">
+          <div class="question-meta">
+            <span id="examProgress" class="exam-progress-label">سؤال 0/0</span>
+            <span id="examScore" class="exam-score-label">نسبة النجاح: 0% (0 أخطاء)</span>
+            <span class="question-mini-actions">
+              <span id="questionStatusInline" class="badge question-status-inline">جديد</span>
+              <button id="favoriteBtn" class="star" title="حفظ السؤال">☆</button>
+            </span>
+          </div>
+          <div class="question-progress" title="تقدم الأسئلة الحالية">
+            <div id="questionProgressFill" class="question-progress-fill"></div>
+          </div>
+          <h3 id="questionText"></h3>
+          <figure id="imageWrap" class="image-wrap hidden">
+            <img id="questionImage" alt="صورة السؤال" />
+            <figcaption id="imageDescription"></figcaption>
+          </figure>
+          <div id="answersBox" class="answers-box"></div>
+          <div class="question-actions">
+            <button id="checkBtn" class="primary">فحص الإجابة</button>
+            <button id="nextBtn" class="hidden">التالي</button>
+            <button id="explainBtn" class="hidden">الشرح</button>
+          </div>
+          <div id="questionExplanationBox" class="question-explanation-box hidden" dir="rtl"></div>
+          <div id="examResultBox" class="exam-result-box hidden"></div>
+        </article>
+
+        <div id="materialBox" class="material-box hidden">
+          <div class="panel-head small material-head">
+            <h3 id="materialTitle">الشرح / التفسير</h3>
+          </div>
+          <div id="explanationBox" class="explanation-box">سيظهر هنا شرح السؤال أو مادة الموضوع.</div>
+          <div id="materialNavControls" class="material-nav-controls hidden" aria-label="تنقل المادة">
+            <button id="materialPrevBtn" type="button">إلى الخلف</button>
+            <button id="materialReturnBtn" class="primary" type="button">رجوع</button>
+            <button id="materialNextBtn" type="button">إلى الأمام</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel stats-panel" dir="rtl" data-title="الإنجازات">
+        <div class="panel-head">
+          <h2>الإنجازات اليومية</h2>
+          <span id="todayBadge" class="badge">اليوم</span>
+        </div>
+        <div id="dashboardBox" class="dashboard-box"></div>
+
+
+      </aside>
+    </main>
+  </section>
+
+  <script src="static/app.js?v=43remoteimg"></script>
+</body>
+</html>
